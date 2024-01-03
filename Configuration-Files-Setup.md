@@ -2,7 +2,7 @@ You will need to create three configuration files for this pipeline to work:
 - FilePaths.txt
 - config.R 
 - LogFileManagement.sh.
-\
+
 These files are called by each of the R and bash scripts to aid in organisation of the scripts and avoid repetition. The templates for each of these scripts are listed below. Change values and file paths to your own. If you are struggling with this, please consult the [file structure].
 \
 \
