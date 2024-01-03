@@ -1,8 +1,8 @@
-You will need two config files for this pipeline to work, config.txt and config.r.
+You will need three configuration files for this pipeline to work, FilePaths.txt, FilePaths.R and LogFileManagement.sh.
 \
-The paths are used by each of the R and bash scripts to aid in organisation of the scripts as they avoid repetition.
+These files are called by each of the R and bash scripts to aid in organisation of the scripts and avoid repetition.
 \
-Alternatively, you could set each path manually in all scripts, but that would be a lot of effort.
+Alternatively, you could set each path manually in all scripts (which would be a lot of effort).
 \
 You must ensure that the directories actually exist on your system before running any of the scripts in the pipeline.
 \
