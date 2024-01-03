@@ -33,7 +33,7 @@ export LOG_DIR="${SCRIPTS_DIR}/LogFiles"
 export CHROMHMM_MAIN_DIR="/path/to/ChromHMM/main/directory"
 export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
-### FilePaths.R
+### config.R
 ```
 ## Data Directories
 main_dir="path/to/main/directory"
