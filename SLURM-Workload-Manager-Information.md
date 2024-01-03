@@ -19,13 +19,16 @@ Certain aspects of the scripts may lose there functionality if they depend on en
 Most instances of these variables are fine as they are not required for the script to function
 
 ## Arrays
-For scripts that start with 'batch', the job is designed to be ran as a SLURM array (enabling parallelisation). If one does not run these scripts as an array through `sbatch [script] --array=1-4` etc. then the script will fail. This is because the parallel processing logic that is applied in these scripts will result in division by 0 errors. Such errors occur as a blank variable is interpretted as 0 when inside of $(()).
+For scripts that start with 'batch', the job is designed to be ran as a SLURM array (enabling parallelisation). If one does not run these scripts as an array through `sbatch [script] --array=1-4` etc. then the script will fail. This is because the parallel processing logic that is applied in these scripts will result in division by 0 errors. Such errors occur as a blank variable is interpreted as 0 when inside of $(()). 
 \
 The following SLURM environment variables are the reason for this behaviour:
 - SLURM_ARRAY_TASK_ID
 - SLURM_ARRAY_TASK_COUNT
 
 A fair amount of effort would be required to get such scripts to work without the use of SLRUM. One would need to remove the parallelisation set up sections and ensure that all files/models are being used/manipulated correctly in subsequent sections/lines.
+\
+\
+Please also note that the scripts rely on the array being 1 indexed. `--array=0-1` is technically the exact same as `--array=1-2`, however the batch scripts require 1 indexing for the modular arithmetic to work correctly. 
 
 ## Time and memory allocation
 SLURM workload manager allows one to set up a peak memory allocation parameter and a maximum wall time for the submitted job. These parameters are specified in the `#SBATCH` lines at the top of the scripts. If one executes the script normally, the absence of these should not matter. One may want to implement artificial maximum wall times regardless as some programs can take a long time to finish and cause too much memory pile up (resulting in a crash).
