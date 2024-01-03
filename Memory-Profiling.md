@@ -1,4 +1,4 @@
-To gain insights into the peak heap consumption of each script in the pipeline, we utilized the tool heaptrack. This allowed for the estimation of memory consumption based on unit tests (albiet only with relatively small amounts of data). Utilizing this information will empower the user to make well-informed decisions regarding the allocation of memory for the scripts involved in the pipeline and chromHMM.
+To gain insights into the peak heap consumption of each script in the pipeline, we utilized the tool heaptrack. This allowed for the estimation of memory consumption based on unit tests (albeit only with relatively small amounts of data). Utilizing this information will empower the user to make well-informed decisions regarding the allocation of memory for the scripts involved in the pipeline and chromHMM.
 \
 \
 Heaptrack, produced by KDE, can be obtained through an appimage download or local compilation. The GitHub repository for Heaptrack can be accessed at the following location: https://github.com/KDE/heaptrack.
@@ -58,7 +58,7 @@ Based on the provided information, it is evident that the memory consumption is 
 Additionally, it's important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the peak memory consumption is anticipated to be proportional to the size of the largest .bam files multiplied by the number of array elements.
 
 ## 6_OptimalNumberofStates.sh
-Thsi script utilizes Rscripts which entail minor computations, resulting in very low memory consumption. Through testing, it has been observed that the memory usage never surpassed a few kilobytes.
+This script utilizes Rscripts which entail minor computations, resulting in very low memory consumption. Through testing, it has been observed that the memory usage never surpassed a few kilobytes.
 
 ## Generate_Big_Model.sh 
 This script is similar to [5_batch_CreateIncrementalModels.sh](#5_batch_createincrementalmodelssh), suggesting that the memory consumption pattern is likely to align with the conclusions drawn there. However, it's important to note that due to the computational time required for this script, utilizing heaptrack to monitor memory allocations was impractical. Consequently, the memory consumption for notably large models (20 states or more) remains unknown and is not extensively documented.
