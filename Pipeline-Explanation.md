@@ -1,6 +1,4 @@
-For a visual representation of the pipeline, please consult the file: [`Optimal_States_Analysis_Pipeline.pdf`](https://github.com/sof202/ChromHMM_Optimum_States/blob/main/information/Optimal_States_Analysis_Pipeline.pdf)
-\
-The process is split into 3 main steps:
+The main pipeline is split into 3 main steps:
 - Manipulate the data set using user defined parameters
 - Use ChromHMM's pipeline to obtain multiple hidden Markov models on the processed data
 - Use statistical analysis to evaluate the model with the optimum number of states
@@ -14,6 +12,7 @@ Note 1: This pipeline was built with the blueprint data from EGA in mind. Many s
 Note 2: This pipeline was built using the SLURM workload manager. Scripts will contain errors (scripts of the form `x_batch_xxx.sh` will fail) if not ran using the `sbatch` SLURM command. Please adapt the scripts accordingly if SLURM is not being used. For information on how to do this, please consult [the page on SLURM](https://github.com/sof202/ChromHMM_Optimum_States/wiki/SLURM-Workload-Manager-Information).
 
 ## Main pipeline shell scripts
+For a visual representation of the pipeline, please consult the file: [`Optimal_States_Analysis_Pipeline.pdf`](https://github.com/sof202/ChromHMM_Optimum_States/blob/main/information/Optimal_States_Analysis_Pipeline.pdf)
 ### 0_DownloadBluePrint.sh
 - This is an artefact of the pipeline originally being built for the blueprint data from EGA.
     - The script will download files from a file of file names using the pyega3 python package
@@ -58,6 +57,7 @@ Note 2: This pipeline was built using the SLURM workload manager. Scripts will c
 
 
 ## Additional Shell Scripts
+For a visual representation of the pipeline, please consult the file: [`Supplementary_Pipeline.pdf`](https://github.com/sof202/ChromHMM_Optimum_States/blob/main/information/Supplementary_Pipeline.pdf)
 There are a number of additional scripts that are given in JobSubmission/Extra_Scripts that are not directly a part of the main pipeline, but proved useful to constructing the pipeline. Such scripts are outlined here:
 ### Generate_Big_Model.sh 
 - This uses the binarized data produced by 4_BinarizeBamFiles.sh to produce a single very complex model with a high number of user specified states.
