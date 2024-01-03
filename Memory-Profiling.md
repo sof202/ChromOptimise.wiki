@@ -20,11 +20,11 @@ The primary source of memory consumption in this script is the execution of the 
 \
 In testing, the following was observed:
 - For a 1.5 GB compressed .bam file:
-    - `samtools index` had 22.2 MB peak memory consumption,
-    - `samtools idxstats` had 2.6 MB peak memory consumption,
-    - `samtools stats` had 5 MB peak memory consumption,
-    - `samtools view` had 4.5 MB peak memory consumption,
-    - `samtools sort` had 927 MB peak memory consumption.
+    - `samtools index` had 22.2 MB peak memory consumption
+    - `samtools idxstats` had 2.6 MB peak memory consumption
+    - `samtools stats` had 5 MB peak memory consumption
+    - `samtools view` had 4.5 MB peak memory consumption
+    - `samtools sort` had 927 MB peak memory consumption
 
 Based on this information, it can be inferred that the peak memory consumption will correspond to the size of the largest .bam file processed by the script, with the peak consumption expected to be slightly less than the size of the largest file.
 \
@@ -46,12 +46,12 @@ ChromHMM's `LearnModel` command is the main contributor to memory consumption in
 \
 In testing, the following was observed:
 - Using binary files that were 1 MB in total:
-    - 2 state model training had 181 MB peak memory consumption,
-    - 3 state model training had 145 MB peak memory consumption,
-    - 4 state model training had 165 MB peak memory consumption,
-    - 5 state model training had 128 MB peak memory consumption,
-    - 6 state model training had 165 MB peak memory consumption,
-    - 7 state model training had 168 MB peak memory consumption.
+    - 2 state model training had 181 MB peak memory consumption
+    - 3 state model training had 145 MB peak memory consumption
+    - 4 state model training had 165 MB peak memory consumption
+    - 5 state model training had 128 MB peak memory consumption
+    - 6 state model training had 165 MB peak memory consumption
+    - 7 state model training had 168 MB peak memory consumption
 
 Based on the provided information, it is evident that the memory consumption is primarily dependent on the total size of the binary files rather than the number of states used in the models.
 /
