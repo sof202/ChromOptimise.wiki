@@ -1,4 +1,4 @@
-For a visual representation of the pipeline, please consult the file: `Optimal_States_Analysis_Pipeline.pdf` (found in the same directory as this README file).
+For a visual representation of the pipeline, please consult the file: [`Optimal_States_Analysis_Pipeline.pdf`](https://github.com/sof202/ChromHMM_Optimum_States/blob/main/information/Optimal_States_Analysis_Pipeline.pdf)
 \
 The process is split into 3 main steps:
 - Manipulate the data set using user defined parameters
@@ -73,5 +73,6 @@ There are a number of additional scripts that are given in JobSubmission/Extra_S
     - ScatterPlotForTransitionMaxima.R -> Creates a scatter plot for the maximum transition probability towards each state in the model provided.
     - The user should input a very complex model as this will result in the two plots possessing two obvious groups, redundant states and useful states.
         - For Euclidean distances -> Redundant state pairs have very low Euclidean distance, other wise they have much higher Euclidean distance (with a noticable gap between these groups).
+
         - For Transition probabilities -> Redundant state candidates score very low whilst useful state candidates score close to 1 (with a noticable gap between these groups).
 - This script is only optional as the user is free to set their own redundancy determining thresholds if they have a good idea for the values from other sources.
