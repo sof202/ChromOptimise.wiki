@@ -14,19 +14,19 @@ Note 1: This pipeline was built with the blueprint data from EGA in mind. Many s
 Note 2: This pipeline was built using the SLURM workload manager. Scripts will contain errors (scripts of the form `x_batch_xxx.sh` will fail) if not ran using the `sbatch` SLURM command. Please adapt the scripts accordingly if SLURM is not being used. For information on how to do this, please consult [the page on SLURM](https://github.com/sof202/ChromHMM_Optimum_States/wiki/SLURM-Workload-Manager-Information).
 
 ## Main pipeline shell scripts
-### `0_DownloadBluePrint.sh` 
+### 0_DownloadBluePrint.sh
 - This is an artefact of the pipeline originally being built for the blueprint data from EGA.
     - The script will download files from a file of file names using the pyega3 python package
         - Login credentials need to be specified in order for the download to be authorised. This will be a file in `.json` format that includes your EGA username and password.
-### `1_MoveFilesToSingleDirectory.sh` 
+### 1_MoveFilesToSingleDirectory.sh
 - Again, this is an artefact of the pipeline originally being built for the blueprint data from EGA.
     - The downloaded files from EGA will be in separate directories (as each directory has its own checksum file to validate the downloads). For easier file maniupulation later in the pipeline, these files are collated into folders denoted by the epigenetic mark they contain information on.
-### `2_batch_ProcessBamFiles.sh` 
+### 2_batch_ProcessBamFiles.sh 
 - If the aligned `.bam` files you are working with have already been processed, skip this step.
     - The purpose of this step is to sort, index, filter and remove the duplicates of the aligned `.bam` files.
         - Note that, in the blueprint data, the aligned read files are single end and duplicates have already been marked for duplicate reads using picard.
     - This step also outputs some statistics on the aligned read files using `samtools stats` and `samtools idxstats` before and after processing.
-### `3_SubsampleBamFiles.sh` 
+### 3_SubsampleBamFiles.sh 
 - This merges all of the processed `.bam` files from the previous step using `samtools merge` and subsequently subsamples this file using `samtools view -s`
     - This script takes a subsample size as the input from the user.
         - Note that samtools had a known bug in version 0.1.18 where subsampling would fail if the sample size was above 50%, ensure that your version of samtools is up to date.
@@ -34,18 +34,18 @@ Note 2: This pipeline was built using the SLURM workload manager. Scripts will c
     - This results in the different samples no longer being directly comparable.
     - Merging the files first avoids this problem.
     - Note that if you are working with a lot of files, this step can use a large amount of memory due to the way samtools merges files.
-### `4_BinarizeFiles.sh` 
+### 4_BinarizeFiles.sh 
 - This uses ChromHMM's `BinarizeBam` command to binarize the subsampled `.bam` file produced in the previous step. 
     - It is assumed at this point that the above steps have been completed for all of the epigenetic marks that you aim to inspect.
     - This step takes a user input for the bin size, see about for how this will effect your results. If no bin size is given, the default of 200 is used (ChromHMM's default bin size)
- ### `5_batch_CreateIncrementalModels.sh` 
+ ### 5_batch_CreateIncrementalModels.sh 
  - This uses ChromHMM's `LearnModel` command to learn multiple hidden Markov models for the inputted data with varying number of states. It also obtains the estimated log likelihood value of each model. 
     - The number of models and the increment to be used between them is user specified.
     - Note that this is using the 'information' initialisation method for the starting parameter set for the model. As such, the number of states in the model cannot exceed the total number of combinations of marks in your dataset.
         - One may not know this number before running the script. However, the maximum number of mark combinations one can have for a binary file will always be capped by 2<sup>k</sup> where k is the total number of marks. If one exceeds the maximum number of states permitted for this initialisation technique, ChromHMM will tell the user the maximum number of states allowed in the associated error message. 
     - This script will always generate a model with 2 states. Inspecting the emission parameters for this simple model is a good way of validating your data.
         - Generally, most of your genomic data will be non-coding regions. The 2 state model will show if this is the case in the overlap files produced.
-### `6_OptimalNumberOfStates.sh` 
+### 6_OptimalNumberOfStates.sh
 - This is the statistical analysis step where a plot of estimated log likelihood against number of model states is created and the optimum number of states is determined.
     - This script used two R scripts:
         - PlotLikelihoods.R
@@ -59,15 +59,15 @@ Note 2: This pipeline was built using the SLURM workload manager. Scripts will c
 
 ## Additional Shell Scripts
 There are a number of additional scripts that are given in JobSubmission/Extra_Scripts that are not directly a part of the main pipeline, but proved useful to constructing the pipeline. Such scripts are outlined here:
-### `Generate_Big_Model.sh` 
+### Generate_Big_Model.sh 
 - This uses the binarized data produced by `4_BinarizeBamFiles.sh` to produce a single very complex model with a high number of user specified states.
     - The model produced will use a random initialisation of emission/transition paramters so that an arbitrary number of states can be used in the model (default initialisation method does not allow for this)
     - These large models were used with blueprint data to obtain sensible threshold values for the similarity metrics used in OptimumNumberOfStates.R
-### `CompareModels.sh` 
+### CompareModels.sh 
 - This uses ChromHMM's `CompareModels` command to generate comparisons between the models produced in the previous step.
     - Note that `CompareModels` only looks at the emission parameters for each state in the models inputted.
     - This script will compare each model with all of the models that are less complex than it (so a model with 8 states will be compared against only those models that have fewer than 8 states).
-### `Generate_Redundancy_Metrics_Plots.sh`
+### Generate_Redundancy_Metrics_Plots.sh
 - This runs two R scripts on a specified model (recommended to be a very complex model) so that the user can make informed decisions on the thresholds used in determining redundant states in `6_OptimalNumberOfStates.sh`.
     - HistogramPlotForEuclideanDistances.R -> Creates a histogram for the Euclidean distances between pairs of states in the model provided.
     - ScatterPlotForTransitionMaxima.R -> Creates a scatter plot for the maximum transition probability towards each state in the model provided.
