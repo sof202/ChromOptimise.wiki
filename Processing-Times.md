@@ -22,7 +22,7 @@ The following presents an overview of the tests conducted and any inferences on 
 The time taken to download files using pyega3 will of course depend on internet speed, size of files and number of files being downloaded. The former of these three makes it difficult to create well informed estimates for the run time of this script. In testing, the internet speed did not appear throttled and was consistent across file downloads.
 
 ## 1_MovingFilesToSingleDirectory.sh
-Moving files on linux systems is generally very fast even when files are large or abundant. The main souce of processing time in this script is the `find` command. Depending on how many files exist in the main directory you are working with, the processing time for `find` can vary as more files need to be checked. 
+Moving files on Linux systems is generally very fast even when files are large or abundant. The main souce of processing time in this script is the `find` command. Depending on how many files exist in the main directory you are working with, the processing time for `find` can vary as more files need to be checked. 
 \
 Regardless, in previous tests moving 130 files (each being 1-2 GB) amongst ~1000 total files took roughly one minute. It is unlikely that the processing time will ever exceed the default maximum wall time set in the `#SBATCH` parameters at the top of this script.
 
@@ -39,7 +39,7 @@ The conclusion was made that one should expect that the processing time would be
 \
 [9 * file size (in GB)] minutes.
 \
-Additionally, it's important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likley to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing slow down).
+Additionally, it's important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likely to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing slow down).
 \
 When applying an array of size 4, the following was observed:
 -  Processing ~272 GB of files took ~ 11 hours and 45 minutes
@@ -64,7 +64,7 @@ In testing, the following was observed:
     - Merging 133 files with average size 8.3 GB took 15 hours 9 minutes
     - Merging 176 files with average size 6.25 GB took 19 hours 46 minutes
 
-Currently this shows a linear relationship with total file size. There is not enough information to determine the effect that the sampling rate has on the processing time (though it is likley to be minimal).
+Currently this shows a linear relationship with total file size. There is not enough information to determine the effect that the sampling rate has on the processing time (though it is likely to be minimal).
 
 ## 4_BinarizeBamFiles.sh
 The processing time for this script is of course mainly taken up by ChromHMM's `BinarizeBam` command. This command will generally take up more time if more data is inputted and if a smaller bin size is used.
@@ -94,13 +94,13 @@ In testing, the following was observed:
 
 Note that the computational time also depends on the number of iterations required by the algorithm until a local maximum is sufficiently found (change is log likelihood between iterations is 0.001 or below). This explains why the jumps in computational time are not quadratic between state increments.
 \
-Additionally, it's important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likley to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing slow down).
+Additionally, it's important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likely to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing slow down).
 
 ## 6_OptimalNumberOfStates.sh
 This script makes use of an R script that is inside of a loop. However, the Rscript has very little computational complexity and so the script is usually very fast. In previous tests with 8 state models, the script took ~14 seconds. It is unlikely that this script will ever exceed the default wall time set in the `#SBATCH` parameters at the top of the script.
 
 ## Generate_Big_Model.sh 
-Computational time for this script follows the same logic as [5_batch_CreateIncrementalModels.sh](#5_batch_createincrementalmodelssh). The main contributor to computaitonal time is ChromHMM's `LearnModel` command, only this time the models are likely to be much larger. As a result expect the processing time to be very long if a high number of states is to be used.
+Computational time for this script follows the same logic as [5_batch_CreateIncrementalModels.sh](#5_batch_createincrementalmodelssh). The main contributor to computational time is ChromHMM's `LearnModel` command, only this time the models are likely to be much larger. As a result expect the processing time to be very long if a high number of states is to be used.
 \
 In testing, the following was observed:
 - For ~1 MB of binary data (200bp bins)
