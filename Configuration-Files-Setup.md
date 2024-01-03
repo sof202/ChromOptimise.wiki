@@ -1,15 +1,17 @@
-You will need three configuration files for this pipeline to work, FilePaths.txt, FilePaths.R and LogFileManagement.sh.
+You will need to create three configuration files for this pipeline to work, FilePaths.txt, config.R and LogFileManagement.sh.
 \
 These files are called by each of the R and bash scripts to aid in organisation of the scripts and avoid repetition.
 \
-Alternatively, you could set each path manually in all scripts (which would be a lot of effort).
 \
-You must ensure that the directories actually exist on your system before running any of the scripts in the pipeline.
+**IMPORTANT**: You must ensure that these directories actually exist on your system before running any of the scripts in the pipeline. The scripts do not create their own directories (except sub-directories) as this could lead to unwanted folder positions if the user incorrectly assigns the paths in the config files.
 \
-The scripts do not create their own directories (except sub-directories) as this could lead to unwanted folder positions if the user incorrectly assigns the paths in the config files.
-## Templates for file path configuration files
-Note that the pipeline was completed with blueprint data in mind, if your data is already downloaded, processed, binarized etc. then the associated lines in the config files will not be required.
-### FilePaths.txt
+\
+After one creates each of these configuration files, place them in the 'configuration' directory. Then run the `setup` executable from the main directory.
+\
+\
+Note: The pipeline was completed with blueprint data in mind, if your data is already downloaded, processed, binarized etc. then the associated lines in the config files might not be required.
+
+## FilePaths.txt
 ```
 ## Data directories
 export MAIN_DIR="path/to/main/directory"
@@ -33,7 +35,8 @@ export LOG_DIR="${SCRIPTS_DIR}/LogFiles"
 export CHROMHMM_MAIN_DIR="/path/to/ChromHMM/main/directory"
 export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
-### config.R
+
+## config.R
 ```
 ## Data Directories
 main_dir="path/to/main/directory"
@@ -51,11 +54,11 @@ emission_plotting_dir=paste0(main_dir,"/path/to/plots")
 emissions_threshold=VALUE
 transitions_threshold=VALUE
 ```
-## Template for log file management configuration script
+
+## LogFileManagement.sh
 This file is essential for managing the temporary log files that are produced when sending the jobs through SLURM workload manager. On top of this, the script will produce information on the time for the script to complete.
 \
 (Alternatively you can use the `time` command with the scripts, this is not available on our HPC).
-### LogFileManagement.sh
 ```
 #!/bin/bash
 ## ============= ##
