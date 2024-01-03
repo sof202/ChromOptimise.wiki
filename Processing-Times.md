@@ -30,10 +30,10 @@ Regardless, in previous tests moving 130 files (each being 1-2 GB) amongst ~1000
 The processing time for this script mainly depends on the sizes of the files that are being processed. In tests thus far, the main contributor to computational time comes from `samtools sort` and appears to have a linear relationship with file size.
 \
 In testing, the following was observed:
--  Processing a ~1.1 GB file took ~10 minutes,
--  Processing a ~1.4 GB file took ~12 minutes,
--  Processing a ~1.8 GB file took ~16 minutes,
--  Processing a ~2.1 GB file took ~19 minutes.
+-  Processing a ~1.1 GB file took ~10 minutes
+-  Processing a ~1.4 GB file took ~12 minutes
+-  Processing a ~1.8 GB file took ~16 minutes
+-  Processing a ~2.1 GB file took ~19 minutes
 
 The conclusion was made that one should expect that the processing time would be roughly:
 \
@@ -42,9 +42,9 @@ The conclusion was made that one should expect that the processing time would be
 Additionally, it's important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likley to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing slow down).
 \
 When applying an array of size 4, the following was observed:
--  Processing ~272 GB of files took ~ 11 hours and 45 minutes,
--  Processing ~228 GB of files took ~ 9 hours and 53 minutes,
--  Processing ~263 GB of files took ~ 10 hours and 47 minutes.
+-  Processing ~272 GB of files took ~ 11 hours and 45 minutes
+-  Processing ~228 GB of files took ~ 9 hours and 53 minutes
+-  Processing ~263 GB of files took ~ 10 hours and 47 minutes
 
 This to some extent supports the above claim for the processing time being linear. It is unlikely that using an array size of 4 will result in exactly 4 times faster processing time. Therefore, it is difficult to support the processing time equation previously given using these tests.  
 
@@ -53,8 +53,8 @@ This script's largest contributor to computational time is `samtools merge`. Dep
 \
 In testing, the following was observed:
 - Using a 50% sampling rate:
-    - Merging 2 files with average size of 3.5 GB took ~4 minutes,
-    - Merging 2 files with average size of 6.5 GB took ~7 minutes.
+    - Merging 2 files with average size of 3.5 GB took ~4 minutes
+    - Merging 2 files with average size of 6.5 GB took ~7 minutes
     - Merging 171 files with average size 7.6 GB took [H3K4me1]
     - Merging 133 files with average size 8.3 GB took [H3K27me3]
     - Merging 176 files with average size 6.25 GB took [H3K27ac]
