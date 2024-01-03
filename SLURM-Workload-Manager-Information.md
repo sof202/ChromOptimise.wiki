@@ -8,7 +8,7 @@ At the top of every script (after the shebang) there are several comment lines t
 ## Log files
 The most important aspect that is lost when running scripts outside of `sbatch` is the error logs. If one runs the scripts normally, all outputs, warnings and errors will be printed to the terminal.
 \
-There will also be error messages from the hard links that are created in the SET UP section of each script. Currently, the ability to create folders and useful names for these files in SLURM is not possible and limited respectively. As a result, log files are generated under temporary names and a hard link is made with a file with a more descriptive name (which allows for more organised structure).
+There will also be error messages from the hard links that are created in the SET UP section of each script (see [LogFileManagement.sh](https://github.com/sof202/ChromHMM_Optimum_States/wiki/Config-Files-Setup)). SLURM workload manager is unable to create folders in `#SBATCH` lines and naming of log files is limited. As a result, log files are generated under temporary names and a hard link is made with a file with a more descriptive name (which allows for a more organised structure of your log files).
 
 ## SLURM environment variables
 Certain aspects of the scripts may lose there functionality if they depend on environment variables that are set up when running the script with SLURM's `sbatch` command. Common SLURM environment variables that were used were:
