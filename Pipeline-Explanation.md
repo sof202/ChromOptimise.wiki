@@ -11,7 +11,7 @@ The pipeline expects aligned `.bam` files as its input. The pipeline will then o
 
 Note 1: This pipeline was built with the blueprint data from EGA in mind. Many steps are in place purely to work with these files specifically. Scripts 3 and onwards will work with any .bam files from a dataset that can be peak called.
 \
-Note 2: This pipeline was built using the SLURM workload manager. Scripts will contain errors (scripts of the form `x_batch_xxx.sh` will fail) if not ran using the `sbatch` SLURM command. Please adapt the scripts accordingly if SLURM is not being used. For information on how to do this, please consult [the page on SLURM](SLURM Workload Manager Information)
+Note 2: This pipeline was built using the SLURM workload manager. Scripts will contain errors (scripts of the form `x_batch_xxx.sh` will fail) if not ran using the `sbatch` SLURM command. Please adapt the scripts accordingly if SLURM is not being used. For information on how to do this, please consult [the page on SLURM](https://github.com/sof202/ChromHMM_Optimum_States/wiki/SLURM-Workload-Manager-Information)
 
 ## Main pipeline shell scripts
 ### `0_DownloadBluePrint.sh` 
