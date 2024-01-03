@@ -7,9 +7,9 @@ Alternatively, you could set each path manually in all scripts, but that would b
 You must ensure that the directories actually exist on your system before running any of the scripts in the pipeline.
 \
 The scripts do not create their own directories (except sub-directories) as this could lead to unwanted folder positions if the user incorrectly assigns the paths in the config files.
-## Templates for config files
+## Templates for file path configuration files
 Note that the pipeline was completed with blueprint data in mind, if your data is already downloaded, processed, binarized etc. then the associated lines in the config files will not be required.
-### config.txt
+### FilePaths.txt
 ```
 ## Data directories
 export MAIN_DIR="path/to/main/directory"
@@ -33,7 +33,7 @@ export LOG_DIR="${SCRIPTS_DIR}/LogFiles"
 export CHROMHMM_MAIN_DIR="/path/to/ChromHMM/main/directory"
 export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
-### config.r
+### FilePaths.R
 ```
 ## Data Directories
 main_dir="path/to/main/directory"
@@ -50,4 +50,77 @@ emission_plotting_dir=paste0(main_dir,"/path/to/plots")
 ## Redundancy parameters
 emissions_threshold=VALUE
 transitions_threshold=VALUE
+```
+## Template for log file management configuration file
+### LogFileManagement.sh
+```
+#!/bin/bash
+## ============= ##
+##   JOB START   ##
+## ============= ##
+
+echo "Job '${SLURM_JOB_NAME}' started at:"
+date -u
+
+start_time=$(date +%s)
+
+LOG_FILE_PATH="${LOG_DIR}/$SLURM_JOB_NAME/$USER"
+mkdir -p "${LOG_FILE_PATH}"
+timestamp=$(date -u +%Y.%m.%d-%H:%M)
+export timestamp
+
+## ============= ##
+##   FUNCTIONS   ##
+## ============= ##
+
+## ====== FUNCTION : finishing_statement() ===========================================
+## Description: Delete temporary log and error files, give finishing message then exit
+## Globals: 
+##     SLURM_SUBMIT_DIR
+##     SLURM_JOB_ID
+##     start_time
+## Locals:
+##     end_time
+##     time_taken
+## Arguments:
+##     exit code
+## ===================================================================================
+finishing_statement(){
+    rm "${SLURM_SUBMIT_DIR}/temp${SLURM_JOB_ID}.log" 
+    rm "${SLURM_SUBMIT_DIR}/temp${SLURM_JOB_ID}.err"
+    echo "Job finished with exit code $1 at:"
+    date -u
+    local end_time
+    local time_taken
+    end_time=$(date +%s)
+    time_taken=$((end_time-start_time))
+    echo "Job took a total of: ${time_taken} seconds to finish."
+    exit "$1"
+}
+
+## ====== FUNCTION : batch_finishing_statement() ======================================
+## Description: Delete temporary log and error files, give finishing message then exit
+## Globals: 
+##     SLURM_SUBMIT_DIR
+##     SLURM_ARRAY_JOB_ID
+##     SLURM_ARRAY_TASK_ID
+##     start_time
+## Locals:
+##     end_time
+##     time_taken
+## Arguments:
+##     exit code
+## ===================================================================================
+batch_finishing_statement(){
+    rm "${SLURM_SUBMIT_DIR}/temp${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.log" 
+    rm "${SLURM_SUBMIT_DIR}/temp${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.err"
+    echo "Job finished with exit code $1 at:"
+    date -u
+    local end_time
+    local time_taken
+    end_time=$(date +%s)
+    time_taken=$((end_time-start_time))
+    echo "Job took a total of: ${time_taken} seconds to finish."
+    exit "$1"
+}
 ```
