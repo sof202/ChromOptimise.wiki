@@ -51,7 +51,8 @@ emission_plotting_dir=paste0(main_dir,"/path/to/plots")
 emissions_threshold=VALUE
 transitions_threshold=VALUE
 ```
-## Template for log file management configuration file
+## Template for log file management configuration script
+This file is essential for managing the temporary log files that are produced when sending the jobs through SLURM workload manager. On top of this, the script will produce information on the time for the script to complete (Alternatively you can use the `time` command with the scripts, this is not available on our HPC).
 ### LogFileManagement.sh
 ```
 #!/bin/bash
