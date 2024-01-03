@@ -20,7 +20,7 @@ Note 2: This pipeline was built using the SLURM workload manager. Scripts will c
         - Login credentials need to be specified in order for the download to be authorised. This will be a file in `.json` format that includes your EGA username and password.
 ### 1_MoveFilesToSingleDirectory.sh
 - Again, this is an artefact of the pipeline originally being built for the blueprint data from EGA.
-    - The downloaded files from EGA will be in separate directories (as each directory has its own checksum file to validate the downloads). For easier file maniupulation later in the pipeline, these files are collated into folders denoted by the epigenetic mark they contain information on.
+    - The downloaded files from EGA will be in separate directories (as each directory has its own checksum file to validate the downloads). For easier file manipulation later in the pipeline, these files are collated into folders denoted by the epigenetic mark they contain information on.
 ### 2_batch_ProcessBamFiles.sh 
 - If the aligned `.bam` files you are working with have already been processed, skip this step.
     - The purpose of this step is to sort, index, filter and remove the duplicates of the aligned `.bam` files.
@@ -54,14 +54,14 @@ Note 2: This pipeline was built using the SLURM workload manager. Scripts will c
         - OptimumNumberOfStates.R
             - This uses cosine similarity to identify how similar each pair states are in terms of their emission parameters in each model
                 - If two states are similar under this metric, then one must be redundant.
-            - Redudant states are identified and used to reject higher complexity models
+            - Redundant states are identified and used to reject higher complexity models
 
 
 ## Additional Shell Scripts
 There are a number of additional scripts that are given in JobSubmission/Extra_Scripts that are not directly a part of the main pipeline, but proved useful to constructing the pipeline. Such scripts are outlined here:
 ### Generate_Big_Model.sh 
 - This uses the binarized data produced by 4_BinarizeBamFiles.sh to produce a single very complex model with a high number of user specified states.
-    - The model produced will use a random initialisation of emission/transition paramters so that an arbitrary number of states can be used in the model (default initialisation method does not allow for this)
+    - The model produced will use a random initialisation of emission/transition parameters so that an arbitrary number of states can be used in the model (default initialisation method does not allow for this)
     - These large models were used with blueprint data to obtain sensible threshold values for the similarity metrics used in OptimumNumberOfStates.R
 ### CompareModels.sh 
 - This uses ChromHMM's `CompareModels` command to generate comparisons between the models produced in the previous step.
@@ -72,7 +72,7 @@ There are a number of additional scripts that are given in JobSubmission/Extra_S
     - HistogramPlotForEuclideanDistances.R -> Creates a histogram for the Euclidean distances between pairs of states in the model provided.
     - ScatterPlotForTransitionMaxima.R -> Creates a scatter plot for the maximum transition probability towards each state in the model provided.
     - The user should input a very complex model as this will result in the two plots possessing two obvious groups, redundant states and useful states.
-        - For Euclidean distances -> Redundant state pairs have very low Euclidean distance, other wise they have much higher Euclidean distance (with a noticable gap between these groups).
+        - For Euclidean distances -> Redundant state pairs have very low Euclidean distance, other wise they have much higher Euclidean distance (with a noticeable gap between these groups).
 
         - For Transition probabilities -> Redundant state candidates score very low whilst useful state candidates score close to 1 (with a noticable gap between these groups).
 - This script is only optional as the user is free to set their own redundancy determining thresholds if they have a good idea for the values from other sources.
