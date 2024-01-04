@@ -55,9 +55,9 @@ In testing, the following was observed:
 - Using a 50% sampling rate:
     - Merging 2 files with average size of 3.5 GB took ~4 minutes
     - Merging 2 files with average size of 6.5 GB took ~7 minutes
-    - Merging 171 files with average size 7.6 GB took [H3K4me1]
-    - Merging 133 files with average size 8.3 GB took [H3K27me3]
-    - Merging 176 files with average size 6.25 GB took [H3K27ac]
+    - Merging 171 files with average size 7.6 GB took 21 hours and 11 minutes
+    - Merging 133 files with average size 8.3 GB took 15 hours and 6 minutes
+    - Merging 176 files with average size 6.25 GB took 16 hours and 50 minutes
 
 - Using a 100% sampling rate:
     - Merging 171 files with average size 7.6 GB took 22 hours 46 minutes
@@ -73,7 +73,7 @@ In testing, the following was observed:
 - Using 17 GB of .bam files:
     - Using a bin size of 200bp took ~4 minutes
 - Using 3730 GB of .bam files:
-    - Using a bin size of 200bp took 
+    - Using a bin size of 200bp took 11 hours and 52 minutes
 
 ## 5_batch_CreateIncrementalModels.sh
 This script's largest contributor to computational time is ChromHMM's `LearnModel` command. This command will take up more time if the bin size was chosen to be smaller in 4_BinarizeBamFiles.sh (leading to a larger total size of binary signal files) and if the number of states to be used in the model increases.
