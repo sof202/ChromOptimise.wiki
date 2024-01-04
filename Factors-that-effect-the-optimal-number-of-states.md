@@ -1,0 +1,11 @@
+The optimum number of states to use will likely change depending on different data sets and user inputs. Examples of factors that can change the optimum number of states for the inputed data set are:
+- The Phred score threshold 
+    - Which reads are rejected during alignment process due to low sequencing accuracy
+- The sample size
+    - The pipeline includes a subsampling stage that can help in identifying the completeness of your data
+- The bin size used in the binarization process (binarization is a part of the ChromHMM pipeline)
+    - Smaller bin sizes will be more suceptible to random background noise in the data
+    - Larger bin sizes lose data precision
+- The number and types of epigenetic marks included in the data set
+- The random noise apparent in the raw sequencing data
+- The presence/absence of a control file
