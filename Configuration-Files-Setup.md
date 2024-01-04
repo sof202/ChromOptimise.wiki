@@ -50,8 +50,8 @@ compare_dir=paste0(main_dir, "path/to/comparison/files/")
 big_models_dir=paste0(main_dir,"path/to/big/model/files/")
 
 ## Plotting directories
-transition_plotting_dir=paste0(main_dir,"/path/to/plots")
-emission_plotting_dir=paste0(main_dir,"/path/to/plots")
+transition_plotting_dir=paste0(big_models_dir,"/path/to/plots")
+emission_plotting_dir=paste0(big_models_dir,"/path/to/plots")
 
 ## Redundancy parameters
 emissions_threshold=VALUE
