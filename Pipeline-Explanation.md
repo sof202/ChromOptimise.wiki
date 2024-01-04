@@ -37,6 +37,7 @@ For a visual representation of the pipeline, please consult the file: [`Optimal_
 - This uses ChromHMM's `BinarizeBam` command to binarize the subsampled `.bam` file produced in the previous step. 
     - It is assumed at this point that the above steps have been completed for all of the epigenetic marks that you aim to inspect.
     - This step takes a user input for the bin size, see about for how this will effect your results. If no bin size is given, the default of 200 is used (ChromHMM's default bin size)
+- This file has a commented lines at the end. Uncomment these lines to make the script remove binary files associated with mitochondrial DNA.
  ### 5_batch_CreateIncrementalModels.sh 
  - This uses ChromHMM's `LearnModel` command to learn multiple hidden Markov models for the inputted data with varying number of states. It also obtains the estimated log likelihood value of each model. 
     - The number of models and the increment to be used between them is user specified.
@@ -44,6 +45,7 @@ For a visual representation of the pipeline, please consult the file: [`Optimal_
         - One may not know this number before running the script. However, the maximum number of mark combinations one can have for a binary file will always be capped by 2<sup>k</sup> where k is the total number of marks. If one exceeds the maximum number of states permitted for this initialisation technique, ChromHMM will tell the user the maximum number of states allowed in the associated error message. 
     - This script will always generate a model with 2 states. Inspecting the emission parameters for this simple model is a good way of validating your data.
         - Generally, most of your genomic data will be non-coding regions. The 2 state model will show if this is the case in the overlap files produced.
+
 ### 6_OptimalNumberOfStates.sh
 - This is the statistical analysis step where a plot of estimated log likelihood against number of model states is created and the optimum number of states is determined.
     - This script used two R scripts:
