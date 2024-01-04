@@ -76,5 +76,5 @@ There are a number of additional scripts that are given in JobSubmission/Extra_S
     - The user should input a very complex model as this will result in the two plots possessing two obvious groups, redundant states and useful states.
         - For Euclidean distances -> Redundant state pairs have very low Euclidean distance, other wise they have much higher Euclidean distance (with a noticeable gap between these groups).
 
-        - For Transition probabilities -> Redundant state candidates score very low whilst useful state candidates score close to 1 (with a noticable gap between these groups).
+        - For Transition probabilities -> Redundant state candidates score very low whilst useful state candidates score close to 1 (with a noticeable gap between these groups).
 - This script is only optional as the user is free to set their own redundancy determining thresholds if they have a good idea for the values from other sources.
