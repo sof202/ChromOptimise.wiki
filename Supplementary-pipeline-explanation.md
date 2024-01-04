@@ -15,6 +15,8 @@ For a visual representation of the pipeline, please consult the file: [`Suppleme
 ### Generate_Big_Model.sh 
 - This uses the binarized data produced by [4_BinarizeBamFiles.sh](https://github.com/sof202/ChromOptimise/wiki/Pipeline-Explanation#4_binarizefilessh) to produce a single very complex model with a high number of user specified states.
 - The model produced will use a random initialisation of emission/transition parameters so that an arbitrary number of states can be used in the model (the default 'information' initialisation method does not allow for this).
+    - **Note**: ChromHMM uses the Baum-Welch algorithm to train the model. This algorithm finds a **local** maximum of the [estimated log likelihood](https://github.com/sof202/ChromOptimise/wiki/ChromHMM-overview#estimated-log-likelihood), **not** the **global** maximum. 
+    - Therefore, because the initialisation is random, the models produced by this script can take very different lengths of time to train and may be highly innacurate (despite their complexity).
 
 ### Generate_Redundancy_Metrics_Plots.sh
 - This runs two R scripts on a specified model (recommended to be a very complex model) so that the user can make informed decisions on the thresholds used in determining redundant states in 6_OptimalNumberOfStates.sh.
