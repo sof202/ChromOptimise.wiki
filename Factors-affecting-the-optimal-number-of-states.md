@@ -1,11 +1,15 @@
-The optimum number of states to use will likely change depending on different data sets and user inputs. Examples of factors that can change the optimum number of states for the inputed data set are:
-- The Phred score threshold 
-    - Which reads are rejected during alignment process due to low sequencing accuracy
+The optimum number of states to use with your dataset will change depending on several factors. Examples include:
+- The Phred score threshold used during quality control (2_batch_ProcessBamFiles.sh)
+    - A lower value will result in more inaccurate reads contributing to the binary files
 - The sample size
-    - The pipeline includes a subsampling stage that can help in identifying the completeness of your data
-- The bin size used in the binarization process (binarization is a part of the ChromHMM pipeline)
-    - Smaller bin sizes will be more suceptible to random background noise in the data
+    - A larger sample size will result in a higher level of completeness for your data, possibly increasing model accuracy
+- The bin size used in the binarization process
+    - Smaller bin sizes will be more susceptible to random background noise in the data
     - Larger bin sizes lose data precision
 - The number and types of epigenetic marks included in the data set
+    - A large number of epigenetic marks is likely to require more states than a small number of marks to achieve optimality
 - The random noise apparent in the raw sequencing data
+    - This is directly linked to bin size
 - The presence/absence of a control file
+    - Scripts can be altered to allow for a control file to be used during the binarization process
+    - Control files can vastly improve the algorithm's success rate in differentiating between background noise and actual peaks
