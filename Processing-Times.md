@@ -78,7 +78,7 @@ In testing, the following was observed:
 ## 5_batch_CreateIncrementalModels.sh
 This script's largest contributor to computational time is ChromHMM's `LearnModel` command. This command will take up more time if the bin size was chosen to be smaller in 4_BinarizeBamFiles.sh (leading to a larger total size of binary signal files) and if the number of states to be used in the model increases.
 \
-From the [documentation](https://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf) and the [source code](https://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf), it is clear that the model training is completed via the forward-backwards algorithm and the Baum-Welch algorithm. These algorithms are standard in hidden Markov model training and likely take up the majority of processing time.
+From the [user manual](https://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf) and the [source code](https://github.com/jernst98/ChromHMM/blob/master/edu/mit/compbio/ChromHMM/ChromHMM.java), it is clear that the model training is completed via the forward-backwards algorithm and the Baum-Welch algorithm. These algorithms are standard in hidden Markov model training and likely take up the majority of processing time.
 \
 From a [resource](https://www.cs.ubc.ca/~murphyk/Bayes/rabiner.pdf) sent by one of the creators, Jason Ernst, these algorithms have a computational complexity of O(N<sup>2</sup>T). Where N is the number of states in the model and T is the total number of observations (proportional to sizes of binary files).
 \
