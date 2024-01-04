@@ -14,7 +14,7 @@ In order to train the parameters for a hidden Markov model, ChromHMM uses the Ba
 
 Informally, the likelihood function is 'the probability that this sequence of observations would be observed under the hidden Markov model'.
 
-Formally, the likelihood funtion: $P(O \; | \; λ)$ is $P(O_1,O_2,\dots,O_T \; | \; λ)$ where:
+Formally, the likelihood funtion: $P(O | λ)$ is $P(O_1,O_2,\dots,O_T | λ)$ where:
 - $O_i$ is the observation at time/position $i$
 - $T$ is the total number of observations
 - $λ$ is the parameters of the hidden Markov model:
