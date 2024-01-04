@@ -16,7 +16,7 @@ For a visual representation of the pipeline, please consult the file: [`Optimal_
 - This is an artefact of the pipeline originally being built for the blueprint data from EGA.
     - The script will download files from a file of file names using the pyega3 python package.
     - There are a few prerequisites to use this properly:
-        1) Login credentials need to be given in `.json` format and referenced:
+        1) Login credentials need to be given in `.json` format:
             ```json
             {
                 "username":"username@domain.com",
