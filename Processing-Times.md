@@ -112,5 +112,8 @@ In testing, the following was observed:
     - 70 states took 19 hours 18 minutes
     - 80 states took 25 hours 34 minutes
 
+## Generate_Redundancy_Metrics_Plots
+This script calls two R scripts that make one plot each. The amount of data that is parsed into them is very small (unless the models have hundreds of states). Therefore, despite R being relatively slow, this script should never take any longer than one minute. In testing, processing a model with 80 states took 12 seconds.
+
 ## CompareModels.sh
 Most computational time is accredited to ChromHMM's `CompareModels` command. However, this command does not require a large amount of time to run. In tests, comparing models to a model of 8 states (then to 7 states, 6, 5 etc.) took only 18 seconds. Therefore it is unlikely that this script will ever exceed the default wall time set in the `#SBATCH` parameters at the top of the script. 
