@@ -74,6 +74,7 @@ In testing, the following was observed:
     - Using a bin size of 200bp took ~4 minutes
 - Using 3730 GB of .bam files:
     - Using a bin size of 200bp took 11 hours and 52 minutes
+    - Using a bin size of 400bp took 18 hours and 11 minutes
 
 ## 5_batch_CreateIncrementalModels.sh
 This script's largest contributor to computational time is ChromHMM's `LearnModel` command. This command will take up more time if the bin size was chosen to be smaller in 4_BinarizeBamFiles.sh (leading to a larger total size of binary signal files) and if the number of states to be used in the model increases.
