@@ -96,7 +96,7 @@ From a [resource](https://www.cs.ubc.ca/~murphyk/Bayes/rabiner.pdf) sent by one 
 **Note**: Although the algorithms mentioned have computational complexity of O(N<sup>2</sup>T), this doesn't serve as the complete picture. By default, ChromHMM will terminate once the change in the [likelihood function]() is below 0.001. The number of iterations it takes to reach this point can vary massively between models and datasets. The maximum number of iterations (by default) is 200. Keep this maximum iteration number into account when considering processing times.
 \
 In testing, the following was observed:
-- For 1.6 MB of binary data (400bp bins)
+- For 1.6 MB of binary data (400bp bins, 3 marks)
     - 2 states -> Average time per iteration: 1.18 seconds
     - 3 states -> Average time per iteration: 1.28 seconds
     - 4 states -> Average time per iteration: 1.69 seconds
