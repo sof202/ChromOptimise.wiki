@@ -3,7 +3,7 @@ You will need to create three configuration files for this pipeline to work:
 - config.R 
 - LogFileManagement.sh.
 
-These files are used by each of the R and bash scripts to aid in organisation of the scripts and avoid repetition. The templates for each of these files are listed below. Change values and file paths to your own. If you are struggling with this, please consult the [file structure](https://github.com/sof202/ChromOptimise/blob/main/information/File_Structure_Schematic.pdf).
+These files are used by each of the R and bash scripts to aid in organisation of the scripts and avoid repetition.
 \
 \
 **IMPORTANT**: You must ensure that these directories actually exist on your system before running any of the scripts in the pipeline. The scripts do not create their own directories (except sub-directories) as this could lead to unwanted folder positions if the user incorrectly assigns the paths in the config files.
@@ -13,6 +13,29 @@ After one creates each of these configuration files, place them in the 'configur
 \
 \
 Note: The pipeline was completed with blueprint data in mind, if your data is already downloaded, processed, binarized etc. then the associated lines in the config files might not be required.
+
+## Data directory structure
+A guide for the structure of the data directory is given below:
+```
+Main_directory
+├── 0_Downloaded_Files
+├── 1_Organised_Raw_Bam_Files
+├── 2_Processed_Bam_Files
+├── 3_Subsampled_Bam_Files
+├── 4_Binary_Files
+├── 5_Model_Files
+├── 6_Optimum_Number_Of_States
+│   ├── Results_From_Run_1
+│   ├── Results_From_Run_2
+│   ├── ...
+│   ├── Results_From_Run_n
+│   └── Likelihood_Values_Of_Models
+├── Big_Model_Files
+│   └── Plots
+│       ├── Euclidean_Distance_Histrograms
+│       └── Transition_Maxima_Scatter_Plots
+└── Model_Comparison_Files
+```
 
 ## FilePaths.txt
 ```
