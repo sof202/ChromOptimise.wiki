@@ -83,19 +83,19 @@ From the [user manual](https://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf) and
 \
 From a [resource](https://www.cs.ubc.ca/~murphyk/Bayes/rabiner.pdf) sent by one of the creators, Jason Ernst, these algorithms have a computational complexity of O(N<sup>2</sup>T). Where N is the number of states in the model and T is the total number of observations (proportional to sizes of binary files).
 \
-In testing, the following was observed:
-- For ~1 MB of binary data (200bp bins)
-    - 2 states took 45 seconds
-    - 3 states took 55 seconds
-    - 4 states took 105 seconds
-    - 5 states took 575 seconds
-    - 6 states took 793 seconds
-    - 7 states took 895 seconds
-    - 8 states took 1809 seconds
-
-Note that the computational time also depends on the number of iterations required by the algorithm until a local maximum is sufficiently found (change is log likelihood between iterations is 0.001 or below). This explains why the jumps in computational time are not quadratic between state increments.
+**Note**: Although the algorithms mentioned have computational complexity of O(N<sup>2</sup>T), this doesn't serve as the complete picture. By default, ChromHMM will terminate once the change in the [likelihood function]() is below 0.001. The number of iterations it takes to reach this point can vary massively between models and datasets. The maximum number of iterations (by default) is 200. Keep this maximum iteration number into account when considering processing times.
 \
-Additionally, it's important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likely to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing slow down).
+In testing, the following was observed:
+- For 1.6 MB of binary data (400bp bins)
+    - 2 states -> Average time per iteration: 1.18 seconds
+    - 3 states -> Average time per iteration: 1.28 seconds
+    - 4 states -> Average time per iteration: 1.69 seconds
+    - 5 states -> Average time per iteration: 2.30 seconds
+    - 6 states -> Average time per iteration: 2.75 seconds
+    - 7 states -> Average time per iteration: 3.44 seconds
+    - 8 states -> Average time per iteration: 4.74 seconds
+
+It is important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likely to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing significant slow down).
 
 ## 6_OptimalNumberOfStates.sh
 This script makes use of an R script that is inside of a loop. However, the Rscript has very little computational complexity and so the script is usually very fast. In previous tests with 8 state models, the script took ~14 seconds. It is unlikely that this script will ever exceed the default wall time set in the `#SBATCH` parameters at the top of the script.
