@@ -62,17 +62,22 @@ This to some extent supports the above claim for the processing time being linea
 This script's largest contributor to computational time is `samtools merge`. Depending on the number of files and size of said files, the time taken can vary dramatically.
 \
 In testing, the following was observed:
-- Using a 50% sampling rate:
-    - Merging 2 files with average size of 3.5 GB took ~4 minutes
-    - Merging 2 files with average size of 6.5 GB took ~7 minutes
-    - Merging 171 files with average size 7.6 GB took 21 hours and 11 minutes
-    - Merging 133 files with average size 8.3 GB took 15 hours and 6 minutes
-    - Merging 176 files with average size 6.25 GB took 16 hours and 50 minutes
 
-- Using a 100% sampling rate:
-    - Merging 171 files with average size 7.6 GB took 22 hours 46 minutes
-    - Merging 133 files with average size 8.3 GB took 15 hours 9 minutes
-    - Merging 176 files with average size 6.25 GB took 19 hours 46 minutes
+Using a 50% sampling rate:
+| Number of files | Average file size (GB) | time (minutes) |
+| --              | --                     | --             |
+| 2               | 3.5                    | 4
+| 2               | 6.5                    | 7
+| 133             | 8.3                    | 906
+| 171             | 6.2                    | 1010
+| 176             | 7.6                    | 1271
+
+Using a 100% sampling rate:
+| Number of files | Average file size (GB) | time (minutes) |
+| --              | --                     | --             |
+| 133             | 8.3                    | 909
+| 171             | 6.2                    | 1186
+| 176             | 7.6                    | 1366
 
 Currently this shows a linear relationship with total file size. There is not enough information to determine the effect that the sampling rate has on the processing time (though it is likely to be minimal).
 
@@ -96,14 +101,24 @@ From a [resource](https://www.cs.ubc.ca/~murphyk/Bayes/rabiner.pdf) sent by one 
 **Note**: Although the algorithms mentioned have computational complexity of O(N<sup>2</sup>T), this doesn't serve as the complete picture. By default, ChromHMM will terminate once the change in the [likelihood function]() is below 0.001. The number of iterations it takes to reach this point can vary massively between models and datasets. The maximum number of iterations (by default) is 200. Keep this maximum iteration number into account when considering processing times.
 \
 In testing, the following was observed:
-- For 1.6 MB of binary data (400bp bins, 3 marks)
-    - 2 states -> Average time per iteration: 1.18 seconds
-    - 3 states -> Average time per iteration: 1.28 seconds
-    - 4 states -> Average time per iteration: 1.69 seconds
-    - 5 states -> Average time per iteration: 2.30 seconds
-    - 6 states -> Average time per iteration: 2.75 seconds
-    - 7 states -> Average time per iteration: 3.44 seconds
-    - 8 states -> Average time per iteration: 4.74 seconds
+
+For 1.6 MB of binary data (400bp bins, 3 marks)
+| Number of states | Average time per iteration (seconds) |
+| - | - |
+| 2 | 1.18 |
+| 3 | 1.28 |
+| 4 | 1.69 |
+| 5 | 2.30 | 
+| 6 | 2.75 |
+| 7 | 3.44 |
+| 8 | 4.74 |
+| 9 | 5.38 |
+| 10 | 5.78 | 
+| 11 | 6.70 |
+| 12 | 7.49 |
+| 13 | 7.83 |
+| 14 | 9.14 |
+| 15 | 9.75 |
 
 It is important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likely to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing significant slow down).
 
