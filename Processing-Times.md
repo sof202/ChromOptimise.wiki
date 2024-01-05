@@ -112,7 +112,7 @@ In testing, the following was observed:
     - 70 states took 19 hours 18 minutes
     - 80 states took 25 hours 34 minutes
 
-## Generate_Redundancy_Metrics_Plots
+## Generate_Redundancy_Metrics_Plots.sh
 This script calls two R scripts that make one plot each. The amount of data that is parsed into them is very small (unless the models have hundreds of states). Therefore, despite R being relatively slow, this script should never take any longer than one minute. In testing, processing a model with 80 states took 12 seconds.
 
 ## CompareModels.sh
