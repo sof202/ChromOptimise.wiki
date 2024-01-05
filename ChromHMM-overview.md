@@ -1,4 +1,4 @@
-ChromHMM is a tool created by Jason Ernst and Manolis Kellis. It uses the Baum-Welch algorithm to train a hidden Markov model to help characterise chromatin states for a genomic dataset (specifically one that can be peak called).
+[ChromHMM](https://compbio.mit.edu/ChromHMM/#:~:text=ChromHMM%20is%20software%20for%20learning,and%20spatial%20patterns%20of%20marks.) is a tool created by Jason Ernst and Manolis Kellis. It uses the Baum-Welch algorithm to train a hidden Markov model to help characterise chromatin states for a genomic dataset (specifically one that can be peak called). This page covers what a hidden Markov model actually is and how the model is trained.
 
 ## Hidden Markov models
 Hidden Markov models are a subset of Markov models. A common example used to describe how such models work involve weather prediction. Suppose there are three types of weather: Sunny, cloudy and rainy. Markov models could be applied to predict what the weather will be like on each day of a given week.
