@@ -1,10 +1,20 @@
-To gain insights into the peak heap consumption of each script in the pipeline, we utilized the tool heaptrack. This allowed for the estimation of memory consumption based on unit tests (albeit only with relatively small amounts of data). Utilizing this information will empower the user to make well-informed decisions regarding the allocation of memory for the scripts involved in the pipeline and chromHMM.
+To gain insights into the peak heap consumption of each script in the pipeline, we utilized the tool Heaptrack. This allowed for the estimation of memory consumption based on unit tests (albeit only with relatively small amounts of data). Utilizing this information will empower the user to make well-informed decisions regarding the allocation of memory for the scripts involved in the pipeline and ChromHMM.
 \
 \
 Heaptrack, produced by KDE, can be obtained through an appimage download or local compilation. The GitHub repository for Heaptrack can be accessed [here](https://github.com/KDE/heaptrack).
-\
-\
-The following presents an overview of the tests conducted by heaptrack and any inferences on the scripts utilized or associated with the pipeline.
+
+
+## Contents
+- [0_DownloadBluePrint.sh](#0_downloadblueprintsh)
+- [1_MovingFilesToSingleDirectory.sh](#1_movingfilestosingledirectorysh)
+- [2_batch_ProcessBamFiles.sh](#2_batch_processbamfilessh)
+- [3_SubsampleBamFiles.sh](#3_subsamplebamfilessh)
+- [4_BinarizeBamFiles.sh](#4_binarizebamfilessh)
+- [5_batch_CreateIncrementalModels.sh](#5_batch_createincrementalmodelssh)
+- [6_OptimalNumberOfStates.sh](#6_optimalnumberofstatessh)
+- [Generate_Big_Model.sh](#generate_big_modelsh)
+- [Generate_Redundancy_Metrics_Plots.sh](#generate_redundancy_metrics_plotssh)
+- [CompareModels.sh](#comparemodelssh)
 
 ## 0_DownloadBluePrint.sh
 The memory consumption for this script depends on the abundance and size of the files that are being downloaded from EGA repositories. 
