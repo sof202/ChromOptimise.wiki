@@ -89,7 +89,7 @@ In testing, the following was observed:
     - Using a bin size of 200bp took ~4 minutes
 - Using 3730 GB of .bam files:
     - Using a bin size of 200bp took 11 hours and 52 minutes
-    - Using a bin size of 400bp took 18 hours and 11 minutes
+    - Using a bin size of 400bp took 11 hours and 47 minutes
 
 ## 5_batch_CreateIncrementalModels.sh
 This script's largest contributor to computational time is ChromHMM's `LearnModel` command. This command will take up more time if the bin size was chosen to be smaller in 4_BinarizeBamFiles.sh (leading to a larger total size of binary signal files) and if the number of states to be used in the model increases.
@@ -97,7 +97,7 @@ This script's largest contributor to computational time is ChromHMM's `LearnMode
 From the [user manual](https://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf) and the [source code](https://github.com/jernst98/ChromHMM/blob/master/edu/mit/compbio/ChromHMM/ChromHMM.java), it is clear that the model training is completed via the forward-backwards algorithm and the Baum-Welch algorithm. These algorithms are standard in hidden Markov model training and likely take up the majority of processing time.
 \
 From a [resource](https://www.cs.ubc.ca/~murphyk/Bayes/rabiner.pdf) sent by one of the creators, Jason Ernst, these algorithms have a computational complexity of O(N<sup>2</sup>T). Where N is the number of states in the model and T is the total number of observations (proportional to sizes of binary files).
-\
+
 **Note**: Although the algorithms mentioned have computational complexity of O(N<sup>2</sup>T), this doesn't serve as the complete picture. By default, ChromHMM will terminate once the change in the [likelihood function]() is below 0.001. The number of iterations it takes to reach this point can vary massively between models and datasets. The maximum number of iterations (by default) is 200. Keep this maximum iteration number into account when considering processing times.
 \
 In testing, the following was observed:
@@ -105,22 +105,16 @@ In testing, the following was observed:
 For 1.6 MB of binary data (400bp bins, 3 marks)
 | Number of states | Average time per iteration (seconds) |
 | - | - |
-| 2 | 1.18 |
-| 3 | 1.28 |
-| 4 | 1.69 |
-| 5 | 2.30 | 
-| 6 | 2.75 |
-| 7 | 3.44 |
-| 8 | 4.74 |
-| 9 | 5.38 |
-| 10 | 5.78 | 
-| 11 | 6.70 |
-| 12 | 7.49 |
-| 13 | 7.83 |
-| 14 | 9.14 |
-| 15 | 9.75 |
+| 2 | 1.27 |
+| 3 | 1.31 |
+| 4 | 1.71 |
+| 5 | 2.17 | 
+| 6 | 2.66 |
+| 7 | 3.49 |
+| 8 | 4.76 |
 
-It is important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likely to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of files being processed, all files will be processed by the highest indexed array element (causing significant slow down).
+
+It is important to note that this script is designed to be executed as an array through the SLURM workload manager. Therefore, the processing time is likely to vary depending on the number of cores assigned to each task in the array. Further note that if the size of the array is larger than the number of models to learn, all models will be learnt by the highest indexed array element (causing significant slow down).
 
 ## 6_OptimalNumberOfStates.sh
 This script makes use of an R script that is inside of a loop. However, the Rscript has very little computational complexity and so the script is usually very fast. In previous tests with 8 state models, the script took ~14 seconds. It is unlikely that this script will ever exceed the default wall time set in the `#SBATCH` parameters at the top of the script.
