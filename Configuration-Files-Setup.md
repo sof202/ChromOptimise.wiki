@@ -63,6 +63,7 @@ export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
 
 ## config.R
+To get a good value for the thresholds in the redundancy parameters section, please consult the [supplementary pipeline](https://github.com/sof202/ChromOptimise/wiki/Supplementary-pipeline-explanation#redundandancy_threshold_optimisation).
 ```
 ## Data Directories
 main_dir="path/to/main/directory"
