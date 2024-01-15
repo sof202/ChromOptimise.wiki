@@ -15,14 +15,23 @@ After one creates each of these configuration files, place them in the 'configur
 Note: The pipeline was completed with blueprint data in mind, if your data is already downloaded, processed, binarized etc. then the associated lines in the config files might not be required.
 
 ## Data directory structure
-A guide for the structure of the data directory is given below:
+A guide for the structure of the data directory is given below (You only need to create the directories starting with an integer):
 ```
-Main_directory
+Main_Data_Directory
 ├── 0_Downloaded_Files
 ├── 1_Organised_Raw_Bam_Files
+│   ├── Epigenetic_Mark_1
+│   ├── ...
+│   └── Epigenetic_Mark_n
 ├── 2_Processed_Bam_Files
+│   ├── Epigenetic_Mark_1
+│   ├── ...
+│   └── Epigenetic_Mark_n
 ├── 3_Subsampled_Bam_Files
 ├── 4_Binary_Files
+│   ├── BinSize_xxx_SampleSize_yyy
+│   ├── ...
+│   └── BinSize_zzz_SampleSize_www
 ├── 5_Model_Files
 ├── 6_Optimum_Number_Of_States
 │   ├── Results_From_Run_1
