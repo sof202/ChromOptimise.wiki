@@ -79,6 +79,9 @@ emission_plotting_dir=paste0(big_models_dir,"/path/to/plots")
 ## Redundancy parameters
 emissions_threshold=VALUE
 transitions_threshold=VALUE
+
+## Number of marks used in analysis
+number_of_marks=VALUE
 ```
 
 ## LogFileManagement.sh
