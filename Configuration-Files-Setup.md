@@ -38,19 +38,18 @@ Main_directory
 ```
 
 ## FilePaths.txt
-**NOTE**: You must include the trailing "/" character at the end of each path
 ```
 ## Data directories
 export MAIN_DIR="path/to/main/directory"
-export DOWNLOAD_DIR="${MAIN_DIR}/path/to/downloads/"
-export RAW_DIR="${MAIN_DIR}/path/to/raw/data/"
-export PROCESSED_DIR="${MAIN_DIR}/path/to/processed/data/"
-export SUBSAMPLED_DIR="${MAIN_DIR}/path/to/subsampled/data/"
-export BINARY_DIR="${MAIN_DIR}/path/to/binary/data/"
-export MODEL_DIR="${MAIN_DIR}/path/to/chromHMM/models/"
-export OPTIMUM_STATES_DIR="${MAIN_DIR}/path/to/optimum/states/output/"
-export COMPARE_DIR="${MAIN_DIR}/path/to/comparison/files/"
-export BIG_MODELS_DIR="${MAIN_DIR}/path/to/big/models/"
+export DOWNLOAD_DIR="${MAIN_DIR}/path/to/downloads"
+export RAW_DIR="${MAIN_DIR}/path/to/raw/data"
+export PROCESSED_DIR="${MAIN_DIR}/path/to/processed/data"
+export SUBSAMPLED_DIR="${MAIN_DIR}/path/to/subsampled/data"
+export BINARY_DIR="${MAIN_DIR}/path/to/binary/data"
+export MODEL_DIR="${MAIN_DIR}/path/to/chromHMM/models"
+export OPTIMUM_STATES_DIR="${MAIN_DIR}/path/to/optimum/states/output"
+export COMPARE_DIR="${MAIN_DIR}/path/to/comparison/files"
+export BIG_MODELS_DIR="${MAIN_DIR}/path/to/big/models"
 
 ## Script directories
 export SCRIPTS_DIR="/path/to/this/repository"
@@ -64,15 +63,14 @@ export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
 
 ## config.R
-**NOTE**: You must include the trailing "/" character at the end of each path
 ```
 ## Data Directories
 main_dir="path/to/main/directory"
-model_dir=paste0(main_dir, "path/to/model/files/")
-optimum_states_dir=paste0(main_dir, "path/to/optimum/states/output/")
+model_dir=paste0(main_dir, "path/to/model/files")
+optimum_states_dir=paste0(main_dir, "path/to/optimum/states/output")
 likelihood_dir=paste0(optimum_states_dir, "Likelihood_Values")
-compare_dir=paste0(main_dir, "path/to/comparison/files/")
-big_models_dir=paste0(main_dir,"path/to/big/model/files/")
+compare_dir=paste0(main_dir, "path/to/comparison/files")
+big_models_dir=paste0(main_dir,"path/to/big/model/files")
 
 ## Plotting directories
 transition_plotting_dir=paste0(big_models_dir,"/path/to/plots")
