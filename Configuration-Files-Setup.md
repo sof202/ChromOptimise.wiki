@@ -38,6 +38,7 @@ Main_directory
 ```
 
 ## FilePaths.txt
+**NOTE**: You must include the trailing "/" character at the end of each path
 ```
 ## Data directories
 export MAIN_DIR="path/to/main/directory"
@@ -63,6 +64,7 @@ export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
 
 ## config.R
+**NOTE**: You must include the trailing "/" character at the end of each path
 ```
 ## Data Directories
 main_dir="path/to/main/directory"
