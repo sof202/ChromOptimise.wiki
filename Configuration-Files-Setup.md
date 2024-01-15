@@ -39,11 +39,11 @@ Main_Data_Directory
 │   ├── ...
 │   ├── Results_From_Run_n
 │   └── Likelihood_Values_Of_Models
-├── Big_Model_Files
+├── 7_Big_Model_Files
 │   └── Plots
 │       ├── Euclidean_Distance_Histrograms
 │       └── Transition_Maxima_Scatter_Plots
-└── Model_Comparison_Files
+└── 8_Model_Comparison_Files
 ```
 
 ## FilePaths.txt
