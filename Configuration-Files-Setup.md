@@ -15,14 +15,23 @@ After one creates each of these configuration files, place them in the 'configur
 Note: The pipeline was completed with blueprint data in mind, if your data is already downloaded, processed, binarized etc. then the associated lines in the config files might not be required.
 
 ## Data directory structure
-A guide for the structure of the data directory is given below:
+A guide for the structure of the data directory is given below (You only need to create the directories starting with an integer):
 ```
-Main_directory
+Main_Data_Directory
 ├── 0_Downloaded_Files
 ├── 1_Organised_Raw_Bam_Files
+│   ├── Epigenetic_Mark_1
+│   ├── ...
+│   └── Epigenetic_Mark_n
 ├── 2_Processed_Bam_Files
+│   ├── Epigenetic_Mark_1
+│   ├── ...
+│   └── Epigenetic_Mark_n
 ├── 3_Subsampled_Bam_Files
 ├── 4_Binary_Files
+│   ├── BinSize_xxx_SampleSize_yyy
+│   ├── ...
+│   └── BinSize_zzz_SampleSize_www
 ├── 5_Model_Files
 ├── 6_Optimum_Number_Of_States
 │   ├── Results_From_Run_1
@@ -30,26 +39,26 @@ Main_directory
 │   ├── ...
 │   ├── Results_From_Run_n
 │   └── Likelihood_Values_Of_Models
-├── Big_Model_Files
+├── 7_Big_Model_Files
 │   └── Plots
 │       ├── Euclidean_Distance_Histrograms
 │       └── Transition_Maxima_Scatter_Plots
-└── Model_Comparison_Files
+└── 8_Model_Comparison_Files
 ```
 
 ## FilePaths.txt
 ```
 ## Data directories
 export MAIN_DIR="path/to/main/directory"
-export DOWNLOAD_DIR="${MAIN_DIR}/path/to/downloads/"
-export RAW_DIR="${MAIN_DIR}/path/to/raw/data/"
-export PROCESSED_DIR="${MAIN_DIR}/path/to/processed/data/"
-export SUBSAMPLED_DIR="${MAIN_DIR}/path/to/subsampled/data/"
-export BINARY_DIR="${MAIN_DIR}/path/to/binary/data/"
-export MODEL_DIR="${MAIN_DIR}/path/to/chromHMM/models/"
-export OPTIMUM_STATES_DIR="${MAIN_DIR}/path/to/optimum/states/output/"
-export COMPARE_DIR="${MAIN_DIR}/path/to/comparison/files/"
-export BIG_MODELS_DIR="${MAIN_DIR}/path/to/big/models/"
+export DOWNLOAD_DIR="${MAIN_DIR}/path/to/downloads"
+export RAW_DIR="${MAIN_DIR}/path/to/raw/data"
+export PROCESSED_DIR="${MAIN_DIR}/path/to/processed/data"
+export SUBSAMPLED_DIR="${MAIN_DIR}/path/to/subsampled/data"
+export BINARY_DIR="${MAIN_DIR}/path/to/binary/data"
+export MODEL_DIR="${MAIN_DIR}/path/to/chromHMM/models"
+export OPTIMUM_STATES_DIR="${MAIN_DIR}/path/to/optimum/states/output"
+export COMPARE_DIR="${MAIN_DIR}/path/to/comparison/files"
+export BIG_MODELS_DIR="${MAIN_DIR}/path/to/big/models"
 
 ## Script directories
 export SCRIPTS_DIR="/path/to/this/repository"
@@ -63,14 +72,15 @@ export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
 
 ## config.R
+To get a good value for the thresholds in the redundancy parameters section, please consult the [supplementary pipeline](https://github.com/sof202/ChromOptimise/wiki/Supplementary-pipeline-explanation#redundandancy_threshold_optimisation).
 ```
 ## Data Directories
 main_dir="path/to/main/directory"
-model_dir=paste0(main_dir, "path/to/model/files/")
-optimum_states_dir=paste0(main_dir, "path/to/optimum/states/output/")
-likelihood_dir=paste0(optimum_states_dir, "path/to/likelihood/files/")
-compare_dir=paste0(main_dir, "path/to/comparison/files/")
-big_models_dir=paste0(main_dir,"path/to/big/model/files/")
+model_dir=paste0(main_dir, "path/to/model/files")
+optimum_states_dir=paste0(main_dir, "path/to/optimum/states/output")
+likelihood_dir=paste0(optimum_states_dir, "Likelihood_Values")
+compare_dir=paste0(main_dir, "path/to/comparison/files")
+big_models_dir=paste0(main_dir,"path/to/big/model/files")
 
 ## Plotting directories
 transition_plotting_dir=paste0(big_models_dir,"/path/to/plots")
