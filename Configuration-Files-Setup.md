@@ -81,7 +81,7 @@ emissions_threshold=VALUE
 transitions_threshold=VALUE
 
 ## Number of marks used in analysis
-number_of_marks=3
+number_of_marks=VALUE
 ```
 
 ## LogFileManagement.sh
