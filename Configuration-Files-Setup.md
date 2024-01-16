@@ -1,6 +1,9 @@
+# Configuration Files Setup
+
 You will need to create three configuration files for this pipeline to work:
+
 - FilePaths.txt
-- config.R 
+- config.R
 - LogFileManagement.sh.
 
 These files are used by each of the R and bash scripts to aid in organisation of the scripts and avoid repetition.
@@ -15,8 +18,10 @@ After one creates each of these configuration files, place them in the 'configur
 Note: The pipeline was completed with blueprint data in mind, if your data is already downloaded, processed, binarized etc. then the associated lines in the config files might not be required.
 
 ## Data directory structure
+
 A guide for the structure of the data directory is given below (You only need to create the directories starting with an integer):
-```
+
+```text
 Main_Data_Directory
 ├── 0_Downloaded_Files
 ├── 1_Organised_Raw_Bam_Files
@@ -47,7 +52,8 @@ Main_Data_Directory
 ```
 
 ## FilePaths.txt
-```
+
+```text
 ## Data directories
 export MAIN_DIR="path/to/main/directory"
 export DOWNLOAD_DIR="${MAIN_DIR}/path/to/downloads"
@@ -72,8 +78,10 @@ export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
 
 ## config.R
+
 To get a good value for the thresholds in the redundancy parameters section, please consult the [supplementary pipeline](https://github.com/sof202/ChromOptimise/wiki/Supplementary-pipeline-explanation#redundandancy_threshold_optimisation).
-```
+
+```R
 ## Data Directories
 main_dir="path/to/main/directory"
 model_dir=paste0(main_dir, "path/to/model/files")
@@ -95,10 +103,12 @@ number_of_marks=VALUE
 ```
 
 ## LogFileManagement.sh
+
 This file is essential for managing the temporary log files that are produced when sending the jobs through SLURM workload manager. On top of this, the script will produce information on the time for the script to complete.
 \
 (Alternatively you can use the `time` command with the scripts, this is not available on our HPC).
-```
+
+```shell
 #!/bin/bash
 ## ============= ##
 ##   JOB START   ##
