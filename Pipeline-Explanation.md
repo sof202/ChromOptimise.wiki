@@ -33,7 +33,7 @@ Step one: Login credentials need to be saved in `.json` format:
 
 Step Two: Create a conda environment with pyega3 installed:
 
-```console
+```shell
 conda create -n myenv pyega3
 ```
 
@@ -46,7 +46,8 @@ Step Three: Change the following paths:
 
 Example:
 
-```console
+```shell
+# Downloads all files listed in FileOfFileNames.txt from EGA
 sbatch 0_EGADownloading.sh FileOfFileNames.txt
 ```
 
@@ -58,7 +59,8 @@ The downloaded files from EGA will be in separate directories (as each directory
 
 Example:
 
-```console
+```shell
+# Moves all files containing 'H3K27me3' to: ${RAW_DIR}/H3k27me3
 sbatch 1_MoveFilesToSingleDirectory.sh H3K27me3
 ```
 
@@ -78,7 +80,9 @@ This step also outputs some statistics on the aligned read files using `samtools
 
 Example:
 
-```console
+```shell
+# Processes all files in ${RAW_DIR}/H3k27me3 using a
+# Phred score threshold of 30
 sbatch --array=1-4 2_batch_ProcessBamFiles.sh H3K27me3 30
 ```
 
@@ -96,7 +100,9 @@ This results in the different samples no longer being directly comparable.
 
 Example:
 
-```console
+```shell
+# Merges all files in ${PROCESSED_DIR}/H3k27me3 and
+# Subsamples this file with sample size 75%
 sbatch 3_SubsampleBamFiles.sh H3K27me3 75
 ```
 
@@ -112,7 +118,10 @@ This step takes a user input for the bin size, this will have a noticable effect
 
 Example:
 
-```console
+```shell
+# Takes all files in ${SUBSAMPLE_DIR} that use a 
+# sample size of 75% and binarizes them using
+# a bin size of 200 and the hg19 assembly
 sbatch 4_BinarizeFiles.sh 200 75 hg19
 ```
 
@@ -130,8 +139,11 @@ Generally, most of your genomic data will be non-coding regions. The 2 state mod
 
 Example:
 
-```console
-sbatch --array=1-3 5_batch_CreateIncementalModels.sh 6 1 400 75 hg19
+```shell
+# Generates 6 models using the hg19 assembly (sizes 2-7) using 
+# the binarized files with bin size 200 and sample size 75
+# --array=1-3 is used so that each array element learns 2 models (optimal).
+sbatch --array=1-3 5_batch_CreateIncementalModels.sh 6 1 200 75 hg19
 ```
 
 ## 6_OptimalNumberOfStates.sh
@@ -164,7 +176,10 @@ This script uses four R scripts:
 
 Example:
 
-```console
+```shell
+# Generates metrics and heuristics for the models
+# currently in ${MODELS_DIR} and uses these to determine
+# the optimal number of states for the binarized data set.
 sbatch 6_OptimalNumberOfStates.sh
 ```
 
