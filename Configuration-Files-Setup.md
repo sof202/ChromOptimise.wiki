@@ -54,6 +54,7 @@ Main_Data_Directory
 
 ```text
 ## Data directories
+
 export MAIN_DIR="path/to/main/directory"
 export DOWNLOAD_DIR="${MAIN_DIR}/path/to/downloads"
 export RAW_DIR="${MAIN_DIR}/path/to/raw/data"
@@ -66,12 +67,14 @@ export COMPARE_DIR="${MAIN_DIR}/path/to/comparison/files"
 export BIG_MODELS_DIR="${MAIN_DIR}/path/to/big/models"
 
 ## Script directories
+
 export SCRIPTS_DIR="/path/to/this/repository"
 export RSCRIPTS_DIR="${SCRIPTS_DIR}/Rscripts"
 export SUPPLEMENTARY_DIR="${SCRIPTS_DIR}/supplementary"
 export LOG_DIR="${SCRIPTS_DIR}/LogFiles"
 
 ## ChromHMM file locations
+
 export CHROMHMM_MAIN_DIR="/path/to/ChromHMM/main/directory"
 export CHROMHMM_CHROM_SIZES="${CHROMHMM_MAIN_DIR}/path/to/chromosome/sizes"
 ```
@@ -82,6 +85,7 @@ To get a good value for the thresholds in the redundancy parameters section, ple
 
 ```R
 ## Data Directories
+
 main_dir="path/to/main/directory"
 model_dir=paste0(main_dir, "path/to/model/files")
 optimum_states_dir=paste0(main_dir, "path/to/optimum/states/output")
@@ -90,14 +94,17 @@ compare_dir=paste0(main_dir, "path/to/comparison/files")
 big_models_dir=paste0(main_dir,"path/to/big/model/files")
 
 ## Plotting directories
+
 transition_plotting_dir=paste0(big_models_dir,"/path/to/plots")
 emission_plotting_dir=paste0(big_models_dir,"/path/to/plots")
 
 ## Redundancy parameters
+
 emissions_threshold=VALUE
 transitions_threshold=VALUE
 
 ## Number of marks used in analysis
+
 number_of_marks=VALUE
 ```
 
