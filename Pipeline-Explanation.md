@@ -1,82 +1,159 @@
+# Pipeline Explanation
+
 The main pipeline is split into 3 main steps:
+
 - Manipulate the data set using user defined parameters
 - Use ChromHMM's pipeline to obtain multiple hidden Markov models on the processed data
 - Use statistical analysis to evaluate the model with the optimum number of states
 
 \
-The pipeline expects aligned `.bam` files as its input. One may want to download these files from EGA, this can be done using [0_EGADownloading.sh](#0_EGADownloading.sh). 
+The pipeline expects aligned `.bam` files as its input. One may want to download these files from EGA, this can be done using [0_EGADownloading.sh](#0_egadownloadingsh).
 \
 The pipeline will then output:
+
 - A scatter plot that showcases how the number of states in the hidden Markov model relates to the estimated log likelihood of the model
 - A file containing the optimum number of states to use with the binarized data files (when a specific bin size has been used)
 
 For a visual representation of the pipeline, please consult the file: [`Optimal_States_Analysis_Pipeline.pdf`](https://github.com/sof202/ChromOptimise/blob/main/information/Optimal_States_Analysis_Pipeline.pdf).
 
 ## 0_EGADownloading.sh
-- This is an artefact of the pipeline originally being built for the blueprint data from EGA.
-    - The script will download files from a file of file names using the pyega3 python package.
-    - There are a few prerequisites to use this properly:
-        1) Login credentials need to be saved in `.json` format:
-            ```json
-            {
-                "username":"username@domain.com",
-                "password":"password"
-            }
-            ```
-        2) Create a conda environment with pyega3 installed:
-            ```
-            conda create -n myenv pyega3
-            ```
-        3) Change the following paths:
-            - Path to file of file names
-            - Path to conda config file (`.../etc/profile.d/conda.sh `)
-            - Path to login credentials created in step 1
-            - Path to conda environment created in step 2
 
+This is an artefact of the pipeline originally being built for the blueprint data from EGA.
+The script will download files from a file of file names using the pyega3 python package.
+There are a few prerequisites to use this properly:
+
+Step one: Login credentials need to be saved in `.json` format:
+
+```json
+{
+    "username":"username@domain.com",
+    "password":"password"
+}
+```
+
+Step Two: Create a conda environment with pyega3 installed:
+
+```console
+conda create -n myenv pyega3
+```
+
+Step Three: Change the following paths:
+
+- Path to file of file names
+- Path to conda config file (`.../etc/profile.d/conda.sh`)
+- Path to login credentials created in step 1
+- Path to conda environment created in step 2
+
+Example:
+
+```console
+sbatch 0_EGADownloading.sh FileOfFileNames.txt
+```
 
 ## 1_MoveFilesToSingleDirectory.sh
-- Again, this is an artefact of the pipeline originally being built for the blueprint data from EGA.
-    - The downloaded files from EGA will be in separate directories (as each directory has its own checksum file to validate the downloads). For easier file manipulation later in the pipeline, these files are collated into folders denoted by the epigenetic mark they contain information on.
-- **Note**: If this step is skipped, please ensure that the raw `.bam` files are organised into folders with memorable names (epigenetic mark name is reccomended).
-    
-## 2_batch_ProcessBamFiles.sh 
-- If the aligned `.bam` files you are working with have already been processed, skip this step.
-- The purpose of this step is to sort, index, filter and remove the duplicates of the aligned `.bam` files.
-    - Note that, in the blueprint data, the aligned read files are single end and duplicates have already been marked for duplicate reads using picard.
-        - Therefore, the processing stage will need to be adapted if your `.bam` files don't have these properties.
-- This step also outputs some statistics on the aligned read files using `samtools stats` and `samtools idxstats` before and after processing.
 
-## 3_SubsampleBamFiles.sh 
-- This merges all of the processed `.bam` files from the previous step using `samtools merge` and subsequently subsamples this file using `samtools view -s`
-    - Note that samtools had a known bug in version 0.1.18 where subsampling would fail if the sample size was above 50%, ensure that your version of samtools satisfies the [software requirements](https://github.com/sof202/ChromOptimise?tab=readme-ov-file#software-requirements).
-- The reason for merging files and subsampling instead of simply subsampling the original files is that it is unlikely that every processed `.bam` file is of the same size. If the `.bam` files are of different sizes, then different subsamples with the same number of files can have different sizes. 
-    - This results in the different samples no longer being directly comparable.
-- **Note**: If you are working with a lot of files, this step can use a large amount of memory due to the way samtools merges files, see [memory profiling](https://github.com/sof202/ChromOptimise/wiki/Memory-Profiling).
+Again, this is an artefact of the pipeline originally being built for the blueprint data from EGA.
 
-## 4_BinarizeFiles.sh 
-- This uses ChromHMM's `BinarizeBam` command to binarize the subsampled `.bam` file produced in the previous step. 
-    - It is assumed at this point that the above steps have been completed for all of the epigenetic marks that you aim to use in the hidden Markov models.
-    - This step takes a user input for the bin size, this will have a noticable effect on the quality of your models, see [this wiki page](https://github.com/sof202/ChromOptimise/wiki/Factors-that-affect-the-output#bin-size) for further information.
-- This file has commented lines at the end. Uncomment these lines to make the script remove binary files associated with mitochondrial DNA.
+The downloaded files from EGA will be in separate directories (as each directory has its own checksum file to validate the downloads). For easier file manipulation later in the pipeline, these files are collated into folders denoted by the epigenetic mark they contain information on.
 
- ## 5_batch_CreateIncrementalModels.sh 
- - This uses ChromHMM's `LearnModel` command to learn multiple hidden Markov models. It also obtains the [estimated log likelihood](https://github.com/sof202/ChromOptimise/wiki/ChromHMM-overview#estimated-log-likelihood) value of each model. 
-- **Note**: This script uses the 'information' initialisation method for the starting parameter set for the model. Due to this, the number of states in the model cannot exceed the total number of combinations of marks in your dataset.
-    - One may not know this number before running the script. However, the maximum number of mark combinations one can have for a binary file will always be less than or equal to 2<sup>k</sup>, where k is the total number of marks. If one exceeds the maximum number of states permitted for this initialisation technique, ChromHMM will tell the user the maximum number of states allowed in the associated error message. 
-- This script will always generate a model with 2 states. Inspecting the emission parameters for this simple model is a good way of validating your data.
-    - Generally, most of your genomic data will be non-coding regions. The 2 state model should reflect this property in the overlap files produced.
+Example:
+
+```console
+sbatch 1_MoveFilesToSingleDirectory.sh H3K27me3
+```
+
+**Note**: If this step is skipped, please ensure that the raw `.bam` files are organised into folders with memorable names (epigenetic mark name is reccomended).
+
+## 2_batch_ProcessBamFiles.sh
+
+If the aligned `.bam` files you are working with have already been processed, skip this step.
+
+The purpose of this step is to sort, index, filter and remove the duplicates of the aligned `.bam` files.
+\
+Note that, in the blueprint data, the aligned read files are single end and duplicates have already been marked for duplicate reads using picard.
+\
+Therefore, the processing stage will need to be adapted if your `.bam` files don't have these properties.
+
+This step also outputs some statistics on the aligned read files using `samtools stats` and `samtools idxstats` before and after processing.
+
+Example:
+
+```console
+sbatch --array=1-4 2_batch_ProcessBamFiles.sh H3K27me3 30
+```
+
+## 3_SubsampleBamFiles.sh
+
+This merges all of the processed `.bam` files from the previous step using `samtools merge` and subsequently subsamples this file using `samtools view -s`.
+\
+**Note**: samtools had a known bug in version 0.1.18 where subsampling would fail if the sample size was above 50%, ensure that your version of samtools satisfies the [software requirements](https://github.com/sof202/ChromOptimise?tab=readme-ov-file#software-requirements).
+
+The reason for merging files and subsampling instead of simply subsampling the original files is that it is unlikely that every processed `.bam` file is of the same size. If the `.bam` files are of different sizes, then different subsamples with the same number of files can have different sizes.
+\
+This results in the different samples no longer being directly comparable.
+
+**Note**: If you are working with a lot of files, this step can use a large amount of memory due to the way samtools merges files, see [memory profiling](https://github.com/sof202/ChromOptimise/wiki/Memory-Profiling) for more information.
+
+Example:
+
+```console
+sbatch 3_SubsampleBamFiles.sh H3K27me3 75
+```
+
+## 4_BinarizeFiles.sh
+
+This uses ChromHMM's `BinarizeBam` command to binarize the subsampled `.bam` file produced in the previous step.
+\
+It is assumed at this point that the above steps have been completed for all of the epigenetic marks that you aim to use in the hidden Markov models, and that the sample size used for each mark is the same.
+\
+This step takes a user input for the bin size, this will have a noticable effect on the quality of your models, see [this wiki page](https://github.com/sof202/ChromOptimise/wiki/Factors-that-affect-the-output#bin-size) for further information.
+
+**Note**: This file has commented lines at the end. Uncomment these lines to make the script remove binary files associated with mitochondrial DNA.
+
+Example:
+
+```console
+sbatch 4_BinarizeFiles.sh 200 75 hg19
+```
+
+## 5_batch_CreateIncrementalModels.sh
+
+This uses ChromHMM's `LearnModel` command to learn multiple hidden Markov models. It also obtains the [estimated log likelihood](https://github.com/sof202/ChromOptimise/wiki/ChromHMM-overview#estimated-log-likelihood) value of each model.
+
+**Note**: This script uses the 'information' initialisation method for the starting parameter set for the model. Due to this, the number of states in the model cannot exceed the total number of combinations of marks in your dataset.
+\
+One may not know this number before running the script. However, the maximum number of mark combinations one can have for a binary file will always be less than or equal to $2^k$, where $k$ is the total number of marks. If one exceeds the maximum number of states permitted for this initialisation technique, ChromHMM will tell the user the maximum number of states allowed in the associated error message.
+
+This script will always generate a model with 2 states. Inspecting the emission parameters for this simple model is a good way of validating your data.
+\
+Generally, most of your genomic data will be non-coding regions. The 2 state model should reflect this property in the overlap files produced.
+
+Example:
+
+```console
+sbatch --array=1-3 5_batch_CreateIncementalModels.sh 6 1 400 75 hg19
+```
 
 ## 6_OptimalNumberOfStates.sh
-- This is the statistical analysis step where the optimal number of states to use with the model is determined (subject to many [factors](https://github.com/sof202/ChromOptimise/wiki/Factors-that-affect-the-output)).
-- This script uses two R scripts:
-    - PlotLikelihoods.R
-        - This creates a plot of estimated log likelihood against number of model states. This gives the user feedback on how the accuracy of the model increases as one increases the number of states used in the model.
-    - OptimumNumberOfStates.R
-        - This uses vector similarity (Euclidean distance) to identify how similar each pair states are in terms of their emission parameters in each model.
-        - The script also looks at the maximum transition probability towards each state to determine the relative assignment of each state (a low maximum transition probability implies that the [forwards-backwards algorithm](https://github.com/sof202/ChromOptimise/wiki/ChromHMM-overview#estimated-log-likelihood) assigns the state to relatively few genomic bins).
-            - If a state scores low enough in both of these metrics (threshold is defined in [config.R](https://github.com/sof202/ChromOptimise/wiki/Configuration-Files-Setup#configr)), then the state is classed as redundant.
-        - Models with redundant states are rejected in favour of less complex models.
+
+This is the statistical analysis step where the optimal number of states to use with the model is determined (subject to many [factors](https://github.com/sof202/ChromOptimise/wiki/Factors-that-affect-the-output)).
+
+This script uses two R scripts:
+
+- PlotLikelihoods.R
+  - This creates a plot of estimated log likelihood against number of model states. This gives the user feedback on how the accuracy of the model increases as one increases the number of states used in the model.
+- OptimumNumberOfStates.R
+  - This uses vector similarity (Euclidean distance) to identify how similar each pair states are in terms of their emission parameters in each model.
+  - The script also looks at the maximum transition probability towards each state to determine the relative assignment of each state (a low maximum transition probability implies that the [forwards-backwards algorithm](https://github.com/sof202/ChromOptimise/wiki/ChromHMM-overview#estimated-log-likelihood) assigns the state to relatively few genomic bins).
+    - If a state scores low enough in both of these metrics (threshold is defined in [config.R](https://github.com/sof202/ChromOptimise/wiki/Configuration-Files-Setup#configr)), then the state is classed as redundant.
+  - Models with redundant states are rejected in favour of less complex models.
+
+Example:
+
+```console
+sbatch 6_OptimalNumberOfStates.sh
+```
 
 ## Note
-This pipeline was built using the SLURM workload manager. Scripts will result in errors or even fail entirely if not ran using the `sbatch` SLURM command. Please adapt the scripts accordingly if SLURM is not being used. For information on how to do this, please consult [the page on SLURM](https://github.com/sof202/ChromOptimise/wiki/SLURM-Workload-Manager-Information).
 
+This pipeline was built using the SLURM workload manager. Scripts will result in errors or even fail entirely if not ran using the `sbatch` SLURM command. Please adapt the scripts accordingly if SLURM is not being used. For information on how to do this, please consult [the page on SLURM](https://github.com/sof202/ChromOptimise/wiki/SLURM-Workload-Manager-Information).
