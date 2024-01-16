@@ -12,6 +12,13 @@ This script is useful in assessing which states are described well in less compl
 
 **Note**: `CompareModels` only looks at the emission parameters for each state in the models inputted. Therefore, this doesn't capture redundant states.
 
+Example:
+
+```shell
+# Compares all models in ${MODEL_DIR} to one another
+sbatch CompareModels.sh
+```
+
 ## Redundandancy_Threshold_Optimisation
 
 In [config.R](https://github.com/sof202/ChromOptimise/wiki/Configuration-Files-Setup#configr), the user needs to decide upon the threshold parameters used in identifying redundant states in models. It is tempting to pick an arbitrary small number here. However, this small pipeline aids the user in choosing more informed values for these parameters.
@@ -25,6 +32,14 @@ The model produced will use a random initialisation of emission/transition param
 
 **Note**: ChromHMM uses the Baum-Welch algorithm to train the model. This algorithm finds a **local** maximum of the [estimated log likelihood](https://github.com/sof202/ChromOptimise/wiki/ChromHMM-overview#estimated-log-likelihood), **not** the **global** maximum.
 Therefore, because the initialisation is random, the models produced by this script can take very different lengths of time to train and may be highly innacurate (despite their complexity).
+
+Example:
+
+```shell
+# Generates a model with 50 states using a random seed of 1 using assembly 
+# hg19 for the binary data with bin size 200 and sample size 75%
+sbatch Generate_Big_Model.sh 50 1 200 75 hg19
+```
 
 ### Generate_Redundancy_Metrics_Plots.sh
 
@@ -41,3 +56,11 @@ For Euclidean distances -> Redundant state pairs have very low Euclidean distanc
 For Transition probabilities -> Redundant state candidates score very low whilst useful state candidates score closer to 1 (with a noticeable gap between these groups).
 
 This script is only optional as the user is free to set their own redundancy determining thresholds if they have a good idea for the values from other sources.
+
+Example:
+
+```shell
+# Generates redundancy metrics plots for the model with 50 states that used
+# a random seed of 1 in its initialisation
+sbatch Generate_Redundancy_Metrics_Plots.sh 50 1
+```
