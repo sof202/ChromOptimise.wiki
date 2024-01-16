@@ -81,8 +81,8 @@ This step also outputs some statistics on the aligned read files using `samtools
 Example:
 
 ```shell
-# Processes all files in ${RAW_DIR}/H3k27me3 using a
-# Phred score threshold of 30
+# Processes all files in ${RAW_DIR}/H3k27me3 using a Phred score threshold
+# of 30
 sbatch --array=1-4 2_batch_ProcessBamFiles.sh H3K27me3 30
 ```
 
@@ -101,8 +101,8 @@ This results in the different samples no longer being directly comparable.
 Example:
 
 ```shell
-# Merges all files in ${PROCESSED_DIR}/H3k27me3 and
-# Subsamples this file with sample size 75%
+# Merges all files in ${PROCESSED_DIR}/H3k27me3 and subsamples this file
+# with sample size 75%
 sbatch 3_SubsampleBamFiles.sh H3K27me3 75
 ```
 
@@ -119,9 +119,8 @@ This step takes a user input for the bin size, this will have a noticable effect
 Example:
 
 ```shell
-# Takes all files in ${SUBSAMPLE_DIR} that use a 
-# sample size of 75% and binarizes them using
-# a bin size of 200 and the hg19 assembly
+# Takes all files in ${SUBSAMPLE_DIR} that use a sample size of 75% and
+# binarizes them using a bin size of 200 and the hg19 assembly
 sbatch 4_BinarizeFiles.sh 200 75 hg19
 ```
 
@@ -141,7 +140,7 @@ Example:
 
 ```shell
 # Generates 6 models using the hg19 assembly (sizes 2-7) using 
-# the binarized files with bin size 200 and sample size 75
+# the binarized files with bin size 200 and sample size 75%
 # --array=1-3 is used so that each array element learns 2 models (optimal).
 sbatch --array=1-3 5_batch_CreateIncementalModels.sh 6 1 200 75 hg19
 ```
@@ -177,9 +176,9 @@ This script uses four R scripts:
 Example:
 
 ```shell
-# Generates metrics and heuristics for the models
-# currently in ${MODELS_DIR} and uses these to determine
-# the optimal number of states for the binarized data set.
+# Generates metrics and heuristics for the models currently in ${MODELS_DIR}
+# and uses these to determine  the optimal number of states for the binarized
+# data set.
 sbatch 6_OptimalNumberOfStates.sh
 ```
 
