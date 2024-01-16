@@ -138,7 +138,7 @@ sbatch --array=1-3 5_batch_CreateIncementalModels.sh 6 1 400 75 hg19
 
 This is the statistical analysis step where the optimal number of states to use with the model is determined (subject to many [factors](https://github.com/sof202/ChromOptimise/wiki/Factors-that-affect-the-output)).
 
-This script uses two R scripts:
+This script uses four R scripts:
 
 - PlotLikelihoods.R
   - This creates a plot of estimated log likelihood against number of model states. This gives the user feedback on how the accuracy of the model increases as one increases the number of states used in the model.
@@ -147,6 +147,20 @@ This script uses two R scripts:
   - The script also looks at the maximum transition probability towards each state to determine the relative assignment of each state (a low maximum transition probability implies that the [forwards-backwards algorithm](https://github.com/sof202/ChromOptimise/wiki/ChromHMM-overview#estimated-log-likelihood) assigns the state to relatively few genomic bins).
     - If a state scores low enough in both of these metrics (threshold is defined in [config.R](https://github.com/sof202/ChromOptimise/wiki/Configuration-Files-Setup#configr)), then the state is classed as redundant.
   - Models with redundant states are rejected in favour of less complex models.
+- CalculateAIC.R
+  - This script will calculate the [Akaike information critereon](https://en.wikipedia.org/wiki/Akaike_information_criterion) for each of the models created in [5_batch_CreateIncremenatlModels.sh](#5_batch_createincrementalmodelssh).
+  - AIC is a heuristic for probabilistic models that attempts to explain how accurate a model is in spite of its complexity.
+    - It is given by: $AIC=2k-2ln(L)$.
+      - Where $k$ is the number of parameters in the model and $L$ is the estimated likelihood.
+    - If two models have the same log likelihood, but one has more states, the model with fewer states will have a lower (and therefore better) AIC.
+  - Considering the estimated log likelihood is generally very low for ChromHMM, these values are very large. To combat this, we employ the relative AIC measure: $AIC_{rel} = exp((AIC_{min}-AIC_i)/2)$. This measure is proportional to the probability that the $i^{th}$ model minimizes the (estimated) information loss ([source](https://link.springer.com/book/10.1007/b97636)).
+- CalculateBIC.R
+  - The Bayesian information critereon is very similar to AIC. The difference here is that this is much more punishing on the number of parameters in the model when the dataset is very large (which it will be in the case of genomic datasets).
+  - The Bayesian information critereon is given by: $BIC = ln(n)k - 2ln(L)$
+    - Where $n$ is the total number of observations, $k$ is the number of parameters in the model and $L$ is the estimated likelihood.
+  - Again, these values are very large and hard to compare. As a result we find the BIC of each model relative to the minimum BIC of all models (this time using a simple ratio as there is no merit to using $exp$ with this heuristic).
+    - As with AIC, a smaller value for BIC generally indicates a better model.
+  - It is important to note that AIC and BIC are heuristics, not metrics. They only approximate how good a model is relative to its complexity. As such the graphics and .csv files that come from these scripts are in place to provide further information to the user (Perhaps a model with 6 states is better under this metric than a model with 8 states, despite the more complex model having no 'redundant states').
 
 Example:
 
