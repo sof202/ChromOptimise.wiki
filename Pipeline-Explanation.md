@@ -176,7 +176,7 @@ This script uses four R scripts:
 Example:
 
 ```shell
-# Generates metrics and heuristics for the models currently in ${MODELS_DIR}
+# Generates metrics and heuristics for the models currently in ${MODEL_DIR}
 # and uses these to determine  the optimal number of states for the binarized
 # data set.
 sbatch 6_OptimalNumberOfStates.sh
